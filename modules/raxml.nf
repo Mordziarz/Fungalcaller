@@ -1,28 +1,28 @@
-process RAXML {
-    tag "raxml_phylogeny"
-    label 'process_high'
+process IQTREE {
+    tag "iqtree_phylogeny"
+    label 'process_maximum'
     container 'mordziarz/fungi_pipeline:latest'
-    publishDir "${params.outdir}/raxml", mode: 'copy'
+    publishDir "${params.outdir}/iqtree", mode: 'copy'
 
     input:
     path(alignment)
 
     output:
-    path("raxml_out/*"), emit: results
+    path("iqtree_out/*"), emit: results
 
     script:
     """
     set -euo pipefail
-    mkdir -p raxml_out
+    mkdir -p iqtree_out
 
-    echo "Running RAxML-NG using ${task.cpus} cores on file: ${alignment}..."
+    echo "Running IQ-TREE using ${task.cpus} cores on file: ${alignment}..."
 
-    raxml-ng --all \
-        --msa ${alignment} \
-        --model LG+G4 \
-        --prefix raxml_out/species_tree \
-        --threads ${task.cpus} \
-        --bs-trees 1000 \
-        --outgroup ${params.outgroup}
+    iqtree \
+        -s ${alignment} \
+        -m LG+G4 \
+        -bb 1000 \
+        -nt ${task.cpus} \
+        -o ${params.outgroup} \
+        -pre iqtree_out/species_tree
     """
 }
