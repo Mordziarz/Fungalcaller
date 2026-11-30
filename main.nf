@@ -92,5 +92,5 @@ workflow {
 
     ALIGNMENT_CONCATENATION(TRIMAL.out.trimmed_fa.collect(),file(params.samples_table))
 
-    RAXML(ALIGNMENT_CONCATENATION.out.alignment)
+    IQTREE(ALIGNMENT_CONCATENATION.out.alignment)
 }
