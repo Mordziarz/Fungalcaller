@@ -22,7 +22,7 @@ include { ORTHOFINDER             } from './modules/orthofinder'
 include { MAFFT_ALIGN             } from './modules/mafft_align'
 include { TRIMAL                  } from './modules/trimal'
 include { ALIGNMENT_CONCATENATION } from './modules/alignment_concatenation'
-include { RAXML                   } from './modules/raxml'
+include { IQTREE                   } from './modules/iqtree'
 
 workflow {
     input_ch = Channel
