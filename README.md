@@ -96,7 +96,7 @@ results/
 ├── fastqc/                     # Raw & trimmed read quality control reports
 ├── interproscan/               # Protein domain & functional family annotations
 ├── orthofinder/                # Orthogroup inferences & single-copy orthologue sequences
-├── raxml/                      # Maximum Likelihood species tree (.support & .bestTree)
+├── iqtree/                     # Maximum Likelihood species tree
 ├── repeatmasker/               # Repeat masking reports & masked FASTA assemblies
 ├── spades/                     # De novo genome assemblies (for FASTQ inputs)
 ├── summary/                    # Aggregated quality & genome assembly statistics
